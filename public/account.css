@@ -1,0 +1,91 @@
+.account-menu {
+  position: relative;
+  color: #c1c1b4;
+  font-size: 12px;
+}
+
+.account-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 1px solid var(--gold2);
+  color: var(--gold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.account-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.account-caret {
+  transition: transform 0.2s ease;
+}
+
+.account-menu[open] .account-caret {
+  transform: rotate(180deg);
+}
+
+.account-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 4;
+  display: grid;
+  width: min(260px, calc(100vw - 24px));
+  gap: 7px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 12px 32px #0008;
+  overflow-wrap: anywhere;
+}
+
+.account-panel strong {
+  color: var(--paper);
+}
+
+.account-panel > span:not(.account-role) {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.account-role {
+  width: fit-content;
+  padding: 2px 7px;
+  border: 1px solid var(--gold2);
+  color: var(--gold);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.account-panel .nav-login {
+  margin-top: 8px;
+}
+
+.account-menu[hidden],
+.nav-login[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  .account-label {
+    display: none;
+  }
+
+  .account-menu summary {
+    padding: 4px 7px;
+  }
+}

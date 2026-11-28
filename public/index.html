@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101712">
+  <title>The Lost Ledger | Campus Treasure Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>THE LOST LEDGER<small>SAI UNIVERSITY · CAMPUS ARCHIVE</small></span></a>
+    <nav><a href="#discover">Discover</a><a href="#how">How it works</a><button class="nav-login" id="loginOpen">Sign in ↗</button><details class="account-menu hidden" id="accountMenu"><summary id="profileButton" aria-label="Open account menu"><span class="profile-avatar" id="profileInitial" aria-hidden="true"></span><span class="account-label" id="accountLabel">Account</span><span class="account-caret" aria-hidden="true">⌄</span></summary><div class="account-panel"><strong id="accountName"></strong><span id="accountEmail"></span><span class="account-role hidden" id="accountRole">Admin</span><button type="button" class="nav-login" id="logoutButton">Sign out</button></div></details></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE CAMPUS HAS SECRETS</p>
+        <h1>Every lost thing<br>has a <em>story.</em></h1>
+        <p class="hero-sub">A notebook left behind. A key with no name. A clue waiting for its owner. Help the campus reunite with what matters.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#discover">Begin the search <span>↗</span></a><button class="button button-ghost" id="reportOpen">+ Report an item</button></div>
+        <div class="hero-proof"><span class="proof-icon">⌁</span><span><b>One campus. A thousand stories.</b><small>Every report brings someone closer to home.</small></span></div>
+      </div>
+      <div class="map-wrap" aria-label="Illustrated treasure map">
+        <div class="map-stamp">FIELD<br>NOTES<br><small>NO. 01</small></div>
+        <svg class="map" viewBox="0 0 500 500" role="img" aria-label="A mysterious campus map with a dotted trail and marked locations">
+          <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#bfa878" stroke-width=".5" opacity=".2"/></pattern></defs>
+          <circle cx="250" cy="250" r="225" fill="url(#grid)" stroke="#b89d6d" stroke-dasharray="4 8" opacity=".7"/>
+          <path d="M50 100 Q110 65 170 115 T290 100 T440 150 M75 365 Q160 320 215 380 T430 350 M95 205 Q150 250 225 210 T390 245" fill="none" stroke="#9d885e" stroke-width="2" opacity=".55"/>
+          <g fill="#28372c" stroke="#b69b66" stroke-width="2"><path d="M150 125l55-25 38 34-20 53-62 4z"/><path d="M295 130l50-25 42 35-8 52-58 15-35-38z"/><path d="M190 285l55-25 55 35-12 65-60 8-45-38z"/><path d="M330 300l45-20 40 30-10 52-50 8-30-35z"/></g>
+          <g fill="#c5ab76" font-family="DM Sans" font-size="11" letter-spacing="2"><text x="150" y="220">TEMPLE</text><text x="290" y="230">AB1</text><text x="185" y="415">ENTRY GATE</text><text x="350" y="390">AB2</text></g>
+          <path d="M72 300 C110 250 110 180 170 175 S245 250 275 215 S340 180 375 250 S330 330 270 340" fill="none" stroke="#d7b66f" stroke-width="3" stroke-dasharray="5 9" stroke-linecap="round"/>
+          <g transform="translate(270 340)"><circle r="24" fill="#d7b66f" opacity=".14"/><circle r="10" fill="#d7b66f"/><path d="M-4 0l4-5 4 5-4 5z" fill="#1b251d"/></g>
+          <g transform="translate(72 300)" stroke="#d7b66f" stroke-width="2" fill="none"><path d="M0-18V18M-18 0H18"/><circle r="11"/></g>
+          <g transform="translate(375 250)" fill="#d7b66f"><path d="M0-26L6-6 26 0 6 6 0 26-6 6-26 0-6-6z"/><circle r="4" fill="#1a241d"/></g>
+          <g transform="translate(100 95)" fill="#d7b66f"><path d="M0-12L12 0 0 12-12 0z"/><circle r="3" fill="#1a241d"/></g>
+          <text x="250" y="480" text-anchor="middle" fill="#c4a873" font-family="Cinzel" font-size="10" letter-spacing="4">FOLLOW THE CLUES</text>
+        </svg>
+        <div class="map-caption"><span>✧</span> THE CAMPUS ARCHIVE <small>CHAPTER I · THE SEARCH BEGINS</small></div>
+      </div>
+      <div class="hero-bottom"><span>01 / 03</span><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span><span class="hero-coordinates">13°04' N&nbsp; 80°11' E</span></div>
+    </section>
+
+    <section class="discover section" id="discover">
+      <div class="section-heading"><div><p class="eyebrow">✦ THE CLUE BOARD</p><h2>Recently <em>discovered</em></h2><p class="muted">Fresh clues from around the university. Your next lead could be here.</p></div><button class="text-link" id="refreshBtn">Refresh board ↻</button></div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search an item, clue, or place…"></label>
+        <select id="typeFilter" aria-label="Filter by listing type"><option value="">All reports</option><option value="lost">Lost items</option><option value="found">Found items</option></select>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Electronics</option><option>Books & notes</option><option>Accessories</option><option>Keys & cards</option><option>Other</option></select>
+      </div>
+      <div id="itemGrid" class="item-grid">
+        <article class="item-card"><div class="item-visual visual-book"><span>FIELD CLUE · 001</span><b>▤</b></div><div class="item-body"><div class="item-meta"><span class="status lost">LOST</span><span>LIBRARY · 2 DAYS AGO</span></div><h3>Blue Calculus Notebook</h3><p>Has a small constellation doodle on the last page.</p><button class="claim-link" data-demo="true">View clue <span>↗</span></button></div></article>
+        <article class="item-card"><div class="item-visual visual-key"><span>FIELD CLUE · 002</span><b>⚿</b></div><div class="item-body"><div class="item-meta"><span class="status found">FOUND</span><span>NORTH COURT · YESTERDAY</span></div><h3>Single Brass Key</h3><p>Found near the old stone bench. A tiny star is engraved.</p><button class="claim-link" data-demo="true">View clue <span>↗</span></button></div></article>
+        <article class="item-card"><div class="item-visual visual-earbuds"><span>FIELD CLUE · 003</span><b>◉</b></div><div class="item-body"><div class="item-meta"><span class="status lost">LOST</span><span>CAFETERIA · 4 HOURS AGO</span></div><h3>Wireless Earbuds Case</h3><p>Matte black case with a faded silver sticker.</p><button class="claim-link" data-demo="true">View clue <span>↗</span></button></div></article>
+      </div>
+      <p class="board-note" id="boardNote">Showing sample clues. Connect the database to display live campus reports.</p>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="section-heading"><div><p class="eyebrow">✦ YOUR EXPEDITION</p><h2>Three steps to <em>reunite.</em></h2></div></div>
+      <div class="steps"><article><span class="step-no">01</span><div class="step-icon">⌕</div><h3>Follow a clue</h3><p>Search reports by item, category, or the place where it was last seen.</p></article><article><span class="step-no">02</span><div class="step-icon">✎</div><h3>Share your lead</h3><p>Report what you lost or found. A small detail can solve the mystery.</p></article><article><span class="step-no">03</span><div class="step-icon">✧</div><h3>Claim your treasure</h3><p>Send a claim with identifying details and coordinate a safe return.</p></article></div>
+    </section>
+    <section class="final-call"><div><p class="eyebrow">THE NEXT CLUE IS YOURS</p><h2>What have you <em>found?</em></h2><p>Every object has a way back. Help write the next chapter.</p></div><button class="button button-gold" id="reportOpenBottom">Report an item ↗</button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">✦</span><span>THE LOST LEDGER<small>SAI UNIVERSITY · CAMPUS ARCHIVE</small></span></a><span>BUILT FOR THE CAMPUS COMMUNITY</span><span>© 2026 THE LOST LEDGER</span></footer>
+
+  <dialog id="authDialog" class="modal"><form method="dialog" class="modal-close"><button aria-label="Close">×</button></form><p class="eyebrow">✦ OPEN THE ARCHIVE</p><h2>Sign in to <em>continue.</em></h2><div class="tabs"><button class="tab active" data-mode="login">Sign in</button><button class="tab" data-mode="register">Create account</button></div><form id="authForm"><label id="nameWrap" class="hidden">Your name<input name="name" autocomplete="name"></label><label>University email<input name="email" type="email" required autocomplete="email" placeholder="you@scds.saiuniversity.edu.in"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="At least 8 characters"></label><button class="button button-gold full" type="submit" id="authSubmit">Sign in ↗</button></form><p class="form-message" id="authMessage"></p></dialog>
+
+  <dialog id="reportDialog" class="modal"><form method="dialog" class="modal-close"><button aria-label="Close">×</button></form><p class="eyebrow">✦ ADD A NEW CLUE</p><h2>Report an <em>item.</em></h2><form id="reportForm"><label>Item name<input name="title" required placeholder="What did you lose or find?"></label><div class="form-row"><label>Report type<select name="type" required><option value="lost">I lost it</option><option value="found">I found it</option></select></label><label>Category<select name="category" required><option>Electronics</option><option>Books & notes</option><option>Accessories</option><option>Keys & cards</option><option>Other</option></select></label></div><label>Where was it last seen / found?<input name="location" required placeholder="Building, room, or landmark"></label><label>Date<input name="date" type="date" required></label><label>Description<textarea name="description" rows="3" required placeholder="Share a detail that can help identify it…"></textarea></label><label>Image URL <span class="optional">(optional)</span><input name="imageUrl" type="url" placeholder="https://…"></label><button class="button button-gold full" type="submit">Publish clue ↗</button></form><p class="form-message" id="reportMessage"></p></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

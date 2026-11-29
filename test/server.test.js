@@ -1,7 +1,9 @@
 const assert = require("node:assert/strict");
 const { once } = require("node:events");
+const { createServer } = require("node:http");
 const { after, before, test } = require("node:test");
 const jwt = require("jsonwebtoken");
+const vercelHandler = require("../api/[...path]");
 const { app } = require("../server");
 
 let server;
@@ -21,6 +23,25 @@ test("serves the static application without connecting to MongoDB", async () => 
   const response = await fetch(baseUrl);
   assert.equal(response.status, 200);
   assert.match(await response.text(), /THE LOST LEDGER/);
+});
+
+test("reports function availability without requiring MongoDB", async () => {
+  const response = await fetch(`${baseUrl}/api/health`);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { status: "ok" });
+});
+
+test("Vercel function routes health requests without opening a database connection", async () => {
+  const functionServer = createServer(vercelHandler);
+  functionServer.listen(0, "127.0.0.1");
+  await once(functionServer, "listening");
+  try {
+    const response = await fetch(`http://127.0.0.1:${functionServer.address().port}/api/health`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: "ok" });
+  } finally {
+    await new Promise((resolve, reject) => functionServer.close(error => error ? reject(error) : resolve()));
+  }
 });
 
 test("rejects API mutations without a JSON body", async () => {

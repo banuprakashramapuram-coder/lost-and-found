@@ -29,6 +29,7 @@ Run `npm test` and `npm run build` locally before deploying.
 
 ## API routes
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `GET /api/health` (function availability check; does not connect to MongoDB)
 - `GET /api/items` (supports `q`, `type`, `category`, `location`)
 - `POST /api/items` (authenticated)
 - `GET /api/me/items`, `GET /api/me/claims` (authenticated)

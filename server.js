@@ -44,6 +44,10 @@ const Claim = mongoose.model("Claim", new mongoose.Schema({
   status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" }
 }, { timestamps: true }));
 
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
+});
+
 function auth(req, res, next) {
   const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!token) return res.status(401).json({ error: "Please sign in to continue." });
@@ -172,7 +176,10 @@ async function connectToDatabase() {
   if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not configured.");
   if (mongoose.connection.readyState === 1) return;
   if (!connectionPromise) {
-    connectionPromise = mongoose.connect(process.env.MONGODB_URI).catch(error => {
+    connectionPromise = mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000
+    }).catch(error => {
       connectionPromise = null;
       throw error;
     });

@@ -10,6 +10,13 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use((req, res, next) => {
+  if (["POST", "PUT", "PATCH"].includes(req.method) && req.path.startsWith("/api/") &&
+      (!req.is("application/json") || !req.body || typeof req.body !== "object" || Array.isArray(req.body))) {
+    return res.status(400).json({ error: "A JSON request body is required." });
+  }
+  next();
+});
 
 const User = mongoose.model("User", new mongoose.Schema({
   name: { type: String, required: true, trim: true },
@@ -38,7 +45,7 @@ const Claim = mongoose.model("Claim", new mongoose.Schema({
 }, { timestamps: true }));
 
 function auth(req, res, next) {
-  const token = (req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!token) return res.status(401).json({ error: "Please sign in to continue." });
   try {
     req.user = jwt.verify(token, process.env.JWT_SECRET);
@@ -74,7 +81,11 @@ app.post("/api/auth/login", asyncRoute(async (req, res) => {
   res.json({ token: sign(user), user: publicUser(user) });
 }));
 function sign(user) {
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not configured.");
   return jwt.sign({ id: user._id.toString(), role: user.role, name: user.name }, process.env.JWT_SECRET, { expiresIn: "2h" });
+}
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function publicUser(user) {
   return { id: user._id, name: user.name, email: user.email, role: user.role };
@@ -89,10 +100,10 @@ app.get("/api/items", asyncRoute(async (req, res) => {
   const filter = { status: { $ne: "returned" } };
   if (req.query.type && ["lost", "found"].includes(req.query.type)) filter.type = req.query.type;
   if (req.query.category) filter.category = req.query.category;
-  if (req.query.location) filter.location = new RegExp(req.query.location, "i");
+  if (req.query.location) filter.location = new RegExp(escapeRegex(req.query.location), "i");
   if (req.query.q) filter.$or = [
-    { title: new RegExp(req.query.q, "i") },
-    { description: new RegExp(req.query.q, "i") }
+    { title: new RegExp(escapeRegex(req.query.q), "i") },
+    { description: new RegExp(escapeRegex(req.query.q), "i") }
   ];
   const items = await Item.find(filter).sort({ createdAt: -1 }).limit(100).populate("owner", "name");
   res.json({ items });
@@ -146,12 +157,33 @@ app.patch("/api/admin/items/:id/status", auth, adminOnly, asyncRoute(async (req,
 }));
 
 app.use((err, req, res, next) => {
-  console.error(err);
   if (err.name === "ValidationError") return res.status(400).json({ error: "Please check the submitted information." });
+  if (err.name === "CastError") return res.status(400).json({ error: "The submitted identifier or date is invalid." });
   if (err.code === 11000) return res.status(409).json({ error: "That email is already registered." });
+  if (err.type === "entity.parse.failed") return res.status(400).json({ error: "The JSON request body is invalid." });
+  if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: "The request could not be processed." });
+  console.error(err);
   res.status(500).json({ error: "Something went wrong. Please try again." });
 });
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => app.listen(process.env.PORT || 3000, () => console.log(`Portal running at http://localhost:${process.env.PORT || 3000}`)))
-  .catch(err => { console.error("MongoDB connection failed:", err.message); process.exit(1); });
+let connectionPromise;
+async function connectToDatabase() {
+  if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is not configured.");
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not configured.");
+  if (mongoose.connection.readyState === 1) return;
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(process.env.MONGODB_URI).catch(error => {
+      connectionPromise = null;
+      throw error;
+    });
+  }
+  await connectionPromise;
+}
+
+if (require.main === module) {
+  connectToDatabase()
+    .then(() => app.listen(process.env.PORT || 3000, () => console.log(`Portal running at http://localhost:${process.env.PORT || 3000}`)))
+    .catch(error => { console.error("Application startup failed:", error.message); process.exit(1); });
+}
+
+module.exports = { app, connectToDatabase };

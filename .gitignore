@@ -2,6 +2,6 @@
 .env.*
 !.env.example
 node_modules/
-.netlify/
+.vercel/
 npm-debug.log*
 

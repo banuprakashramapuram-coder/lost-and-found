@@ -19,11 +19,11 @@ A responsive, mysterious expedition / treasure-hunt themed campus lost-and-found
 4. Start MongoDB, then run `npm run dev` (or `npm start`).
 5. Open `http://localhost:3000`.
 
-## Deploy to Netlify
-1. Connect the repository to Netlify with the build command `npm run build` and publish directory `public` (also defined in `netlify.toml`).
-2. Set the `MONGODB_URI` and `JWT_SECRET` environment variables in **Site configuration → Environment variables**. Use a MongoDB Atlas database reachable from Netlify; do not commit `.env`.
-3. Deploy. The `/api/*` rewrite sends API requests to the Netlify Function in `netlify/functions/api.js`; the static frontend is served directly from `public`.
-4. Redeploy after changing environment variables. Netlify Functions are stateless, so uploaded files must use external object storage rather than the function filesystem.
+## Deploy to Vercel
+1. Import the Git repository into Vercel. The project configuration in `vercel.json` builds the static site from `public`; the API handler in `api/[...path].js` serves the `/api/*` routes.
+2. Set `MONGODB_URI` and `JWT_SECRET` in **Project Settings → Environment Variables** for the Production environment. Use a MongoDB Atlas database reachable from Vercel; do not commit `.env`.
+3. Deploy and check the deployment logs if the build fails. Redeploy after changing environment variables.
+4. Vercel Functions are stateless, so uploaded files must use external object storage rather than the function filesystem.
 
 Run `npm test` and `npm run build` locally before deploying.
 
